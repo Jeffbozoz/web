@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- External Styles -->
+  <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css" />
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous"/>
+  <link href="https://fonts.cdnfonts.com/css/akira-expanded" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/jost" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/monument-extended" rel="stylesheet" />
+  <link href="https://fonts.cdnfonts.com/css/fake-receipt" rel="stylesheet" />
+  <link rel="stylesheet" href="css/stylesheet.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <title>Marcus Beginner Coder</title>
+
+  <!-- Custom Styles -->
+  <style id="dynamic-scrollbar-styles">
+    ::-webkit-scrollbar-track {
+      background-color: black;
+      color: transparent;
+    }
+    ::-webkit-scrollbar {
+      width: 5px;
+      background-color: black;
+      color: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: rgb(250 204 21);
+    }
+
+    .fade-in,
+    .slide-up,
+    .slide-from-left,
+    .slide-from-right {
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes slideFromLeft {
+      from { transform: translateX(-100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes slideFromRight {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .visible {
+      animation: fadeIn 1s ease forwards;
+    }
+    .slide-up.visible {
+      animation: slideUp 1s ease forwards;
+    }
+    .slide-from-left.visible {
+      animation: slideFromLeft 1.5s ease forwards;
+    }
+    .slide-from-right.visible {
+      animation: slideFromRight 1.5s ease forwards;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-white flex flex-col p-6 md:p-12">
+  <main class="flex-grow flex flex-col justify-center max-w-6xl mx-auto w-full">
+    <h1 class="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter mb-4 -ml-[4px] md:-ml-[8px] lg:-ml-[10px] fade-in">Marcus</h1>
+
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end">
+      <div class="mb-6 md:mb-0">
+        <p class="text-sm md:text-base max-w-md fade-in">
+          Marcus is a coder from Vancouver, British Columbia. He is learning the basics of Python and Java along with C# and C++.
+        </p>
+        <p><img src="1740548568663.jpg" class="fade-in" /></p>
+
+        <h1 class="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter mb-4 -ml-[4px] md:-ml-[8px] lg:-ml-[10px] slide-from-right">Games</h1>
+
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end">
+          <div class="mb-6 md:mb-0">
+            <p class="text-sm md:text-base max-w-md slide-up">
+              These are some of the games I developed
+              <br><br><br><br>
+            </p>
+
+            <h1 class="slide-from-left">World 9999</h1>
+            <p class="slide-from-left">This is my best game so far and I was able to develop a very fun game.</p>
+            <img src="Screenshot 2025-08-19 094103.png" class="slide-from-left" />
+            <a href="https://pixelpad.io/app/aogagnhskrf/" class="slide-from-left">
+              <u>Click Me to try my game</u>
+            </a>
+
+            <br><br><br><br>
+
+            <h1 class="slide-from-right">Tower Defence</h1>
+            <p class="slide-from-right">This was a game where I learned how to make an object move in a list and have many solutions to any problem that comes my way.</p>
+            <img src="Screenshot 2025-08-19 101737.png" class="slide-from-right" />
+            <a href="https://pixelpad.io/app/qdhwykjdwfn/" class="slide-from-right">
+              <u>Click Me to try my game</u>
+            </a>
+
+            <br><br><br><br>
+
+            <h1 class="slide-from-left">World Platformer</h1>
+            <p class="slide-from-left">This is my first ever game, and I learned many valuable coding skills, such as gravity and jumping physics.</p>
+            <img src="Screenshot 2025-08-19 102908.png" class="slide-from-left" />
+            <a href="https://pixelpad.io/app/mpeaznagnwj/" class="slide-from-left">
+              <u>Click Me to try my game</u>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-8 text-center text-xs text-gray-500 fade-in">
+    <span id="copyright"></span>
+    Thank You for visiting my website
+  </footer>
+
+  <!-- Scroll Animation Script -->
+  <script>
+    const observerOptions = {
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    const animatedElements = document.querySelectorAll('.fade-in, .slide-up, .slide-from-left, .slide-from-right');
+
+    animatedElements.forEach(element => {
+      observer.observe(element);
+    });
+  </script>
+</body>
+</html>
